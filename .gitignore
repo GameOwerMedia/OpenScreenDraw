@@ -1,0 +1,9 @@
+build/
+*.exe
+*.obj
+*.lib
+*.exp
+*.pdb
+OpenScreenDraw.ini
+OpenScreenDraw.ico
+selftest.log

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="OpenScreenDraw architecture">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5b6478"/>
+    </marker>
+    <style>
+      .t { font-family: Segoe UI, Helvetica, Arial, sans-serif; font-size: 17px; fill: #1f2430; font-weight: 600; }
+      .s { font-family: Segoe UI, Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #4a5266; }
+      .l { font-family: Segoe UI, Helvetica, Arial, sans-serif; font-size: 13px; fill: #5b6478; }
+      .box { fill: #ffffff; stroke: #c3cad8; stroke-width: 1.5; }
+      .lazy { fill: #ffffff; stroke: #8a93a8; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .ln { stroke: #5b6478; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1100" height="520" rx="16" fill="#f4f6fa"/>
+
+  <!-- left column: always present -->
+  <rect class="box" x="40" y="40" width="250" height="96" rx="10"/>
+  <text class="t" x="60" y="72">Hidden control window</text>
+  <text class="s" x="60" y="96">global hotkeys, tray icon,</text>
+  <text class="s" x="60" y="116">display changes, --draw / --laser</text>
+
+  <rect class="lazy" x="40" y="380" width="250" height="96" rx="10"/>
+  <text class="t" x="60" y="412">Raw mouse input</text>
+  <text class="s" x="60" y="436">RIDEV_INPUTSINK, only while</text>
+  <text class="s" x="60" y="456">the laser is on; no hook, no polling</text>
+
+  <!-- middle column -->
+  <rect class="lazy" x="410" y="40" width="270" height="96" rx="10"/>
+  <text class="t" x="430" y="72">Input windows (1 per monitor)</text>
+  <text class="s" x="430" y="96">layered, alpha 1: invisible, hit-testable,</text>
+  <text class="s" x="430" y="116">no pixel buffer; exist while drawing</text>
+
+  <rect class="box" x="410" y="210" width="270" height="110" rx="10"/>
+  <text class="t" x="430" y="242">Stroke engine</text>
+  <text class="s" x="430" y="266">shapes as point lists, undo / redo,</text>
+  <text class="s" x="430" y="286">anti-aliased capsule rasteriser,</text>
+  <text class="s" x="430" y="306">highlighter coverage mask (max)</text>
+
+  <rect class="lazy" x="410" y="380" width="270" height="96" rx="10"/>
+  <text class="t" x="430" y="412">Laser trail</text>
+  <text class="s" x="430" y="436">timestamped points, fade 650 ms,</text>
+  <text class="s" x="430" y="456">15 ms timer only while fading</text>
+
+  <!-- right column: screen side -->
+  <rect class="lazy" x="800" y="190" width="260" height="150" rx="10"/>
+  <text class="t" x="820" y="222">Monitor surfaces</text>
+  <text class="s" x="820" y="246">DIB + click-through layered</text>
+  <text class="s" x="820" y="266">window, created on the first stroke</text>
+  <text class="s" x="820" y="286">on that monitor; updates limited</text>
+  <text class="s" x="820" y="306">to the dirty rectangle; freed</text>
+  <text class="s" x="820" y="326">when the monitor is empty</text>
+
+  <rect class="lazy" x="800" y="380" width="260" height="96" rx="10"/>
+  <text class="t" x="820" y="412">Laser window</text>
+  <text class="s" x="820" y="436">sized to the trail's bounding box,</text>
+  <text class="s" x="820" y="456">freed when the laser is off</text>
+
+  <rect class="lazy" x="800" y="40" width="260" height="96" rx="10"/>
+  <text class="t" x="820" y="72">Hint / key list window</text>
+  <text class="s" x="820" y="96">GDI text into a small DIB,</text>
+  <text class="s" x="820" y="116">removed after 2.2 s or on F1</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M290 88 L406 88"/>
+  <text class="l" x="306" y="78">start / stop</text>
+  <path class="ln" d="M545 136 L545 206"/>
+  <text class="l" x="555" y="178">mouse, keys</text>
+  <path class="ln" d="M680 265 L796 265"/>
+  <text class="l" x="694" y="255">pixels</text>
+  <path class="ln" d="M290 428 L406 428"/>
+  <text class="l" x="306" y="418">cursor moves</text>
+  <path class="ln" d="M680 428 L796 428"/>
+  <path class="ln" d="M680 88 L796 88"/>
+  <text class="l" x="700" y="78">status</text>
+
+  <text class="l" x="40" y="505">Solid: exists for the whole run.  Dashed: created when needed, freed afterwards.</text>
+</svg>

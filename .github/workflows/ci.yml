@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    # OpenScreenDraw is a native Win32 program, so CI runs on Windows only.
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: build.cmd
+      - name: Check the binary has no C runtime dependency
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $dumpbin = Get-Item "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -Last 1
+          if (-not $dumpbin) { throw 'dumpbin.exe not found' }
+          $deps = & $dumpbin.FullName /dependents OpenScreenDraw.exe | Select-String '\.dll' | ForEach-Object { $_.Line.Trim().ToLower() }
+          if (-not $deps) { throw 'dumpbin listed no dependencies' }
+          $deps
+          $allowed = 'kernel32.dll','user32.dll','gdi32.dll','shell32.dll','advapi32.dll'
+          $extra = $deps | Where-Object { $allowed -notcontains $_ }
+          if ($extra) { throw "unexpected dependencies: $extra" }
+          "size: $((Get-Item OpenScreenDraw.exe).Length) bytes"
+          "sha256: $((Get-FileHash OpenScreenDraw.exe -Algorithm SHA256).Hash)"
+      - name: End-to-end self-test
+        shell: pwsh
+        run: ./tests/selftest.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: OpenScreenDraw-${{ github.sha }}
+          path: |
+            OpenScreenDraw.exe
+            selftest.log

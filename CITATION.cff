@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "OpenScreenDraw: a small-footprint screen annotation tool and laser pointer for Windows"
+authors:
+  - {"name": "OverJK"}
+version: 0.1.0
+date-released: 2026-11-28
+repository-code: "https://github.com/GameOwerMedia/OpenScreenDraw"
+license: MIT
+keywords:
+  - screen annotation
+  - laser pointer
+  - win32
+  - layered windows
+  - screen sharing
