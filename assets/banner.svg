@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="OpenScreenDraw: draw and point on any monitor">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14161c"/>
+      <stop offset="1" stop-color="#1f2330"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff2d20" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff2d20" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <!-- a stylised monitor -->
+  <rect x="740" y="46" width="380" height="214" rx="10" fill="#272c3a" stroke="#3a4152" stroke-width="2"/>
+  <rect x="756" y="62" width="348" height="182" rx="4" fill="#323848"/>
+  <rect x="772" y="80" width="150" height="10" rx="5" fill="#47506a"/>
+  <rect x="772" y="100" width="210" height="10" rx="5" fill="#47506a"/>
+  <rect x="772" y="120" width="120" height="10" rx="5" fill="#47506a"/>
+  <!-- annotation: ellipse and arrow -->
+  <ellipse cx="846" cy="104" rx="98" ry="38" fill="none" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1068 214 L966 150" stroke="#30d158" stroke-width="5" stroke-linecap="round"/>
+  <path d="M958 145 L986 151 L972 172 Z" fill="#30d158"/>
+  <rect x="778" y="196" width="160" height="22" rx="4" fill="#ffd60a" fill-opacity="0.42"/>
+  <!-- laser trail -->
+  <path d="M1000 232 C1030 222 1050 196 1084 188" stroke="#ff2d20" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55" fill="none"/>
+  <circle cx="1086" cy="188" r="22" fill="url(#glow)"/>
+  <circle cx="1086" cy="188" r="6" fill="#ff2d20"/>
+  <circle cx="1086" cy="188" r="2.2" fill="#ffffff"/>
+  <!-- title -->
+  <text x="64" y="132" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="600" fill="#ffffff">OpenScreenDraw</text>
+  <text x="66" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#c9cfdc">Draw and point on any monitor while you share your screen.</text>
+  <text x="66" y="222" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#8f98ab">49 KB native Win32 · no runtime · zero CPU when idle</text>
+</svg>
